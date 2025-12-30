@@ -1,0 +1,79 @@
+---
+//
+const {
+  title = "Contexto y relevancia",
+  text = "Este perfil ha sido desarrollado por educadores de 19 países de la región SACA con el invaluable apoyo de la IDF, estableciendo un estándar unificado para la educación en diabetes.",
+  image = "/latinoamerica.png", 
+  imageAlt = "Mapa de América Latina",
+} = Astro.props;
+---
+
+<section
+  id="contexto"
+  class="relative bg-slate-50 py-20 sm:py-24 lg:py-32 overflow-x-hidden"
+  aria-label="Contexto y relevancia"
+>
+  <div class="mx-auto max-w-7xl px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    
+    <!-- Columna izquierda: texto -->
+    <div class="max-w-xl fade-up">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">
+        {title}
+      </h2>
+      <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+        {text}
+      </p>
+    </div>
+
+    <!-- Columna derecha: imagen sin marco -->
+    <div class="relative flex justify-center lg:justify-end fade-up">
+      <img
+        src={image}
+        alt={imageAlt}
+        class="w-full max-w-md h-auto object-contain transition-transform duration-700 hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <!-- Sombra superior suave para transición entre secciones -->
+  <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/5 to-transparent pointer-events-none"></div>
+
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("animate");
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  document.querySelectorAll("#contexto .fade-up").forEach((el) => {
+    observer.observe(el);
+  });
+</script>
+
+<style is:global>
+  /* Evita scroll innecesario */
+  #contexto {
+    overflow-x: hidden;
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+  }
+
+  .fade-up.animate {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+
+
+</section>

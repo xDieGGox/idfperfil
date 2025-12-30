@@ -1,0 +1,155 @@
+---
+
+const title = "Autores y colaboradores";
+const subtitle = "Miembros del comité regional que desarrollaron este perfil.";
+
+
+const authors = [
+  { name: "MSN. Betsy Rodríguez", role: "Coordinadora Regional", avatar: "/avatars/betsy.jpg", flag: "/flags/puertorico.svg", country: "Puerto Rico" },
+  { name: "Mtro. Héctor Infanzón", role: "Consejo Nacional de Educadores en Diabetes", avatar: "/avatars/hector.jpg", flag: "/flags/mexico.svg", country: "México" },
+  { name: "Dra. Silvia Lapertosa", role: "Sociedad Argentina de Diabetes", avatar: "/avatars/silvia.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Q.F. Aracely Basurto", role: "FUVIDA", avatar: "/avatars/aracely.jpg", flag: "/flags/ecuador.svg", country: "Ecuador" },
+  { name: "Lic. Gisela Ayala", role: "Federación Mexicana de Diabetes", avatar: "/avatars/gisela.jpg", flag: "/flags/mexico.svg", country: "México" },
+  { name: "Mtra. Liliana Carvajal", role: "Asociación Colombiana de Diabetes", avatar: "/avatars/liliana.jpg", flag: "/flags/colombia.svg", country: "Colombia" },
+  { name: "Dra. María Amelia Linari", role: "C.U.I.D.A.R.", avatar: "/avatars/amelia.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Dr. Gabriel Lijteroff", role: "Federación Argentina de Diabetes", avatar: "/avatars/gabriel.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Lic. Juliana Gazzini", role: "Federación Argentina de Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Dra. Ángeles Arrigo", role: "Sociedad Argentina de Diabetes", avatar: "/avatars/angeles.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Lic. Martina Llaneza", role: "Sociedad Argentina de Diabetes", avatar: "/avatars/martina.jpg", flag: "/flags/argentina.svg", country: "Argentina" },
+  { name: "Lic. Carolina Piccoli", role: "Instituto da Criança com Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/brasil.svg", country: "Brasil" },
+  { name: "Dr. Ronaldo Wieselberg", role: "Asociación de Diabetes Juvenil Brasil", avatar: "/avatars/default.jpg", flag: "/flags/brasil.svg", country: "Brasil" },
+  { name: "Dra. Claudia Pieper", role: "Sociedad Brasileña de Diabetes", avatar: "/avatars/claudia.jpg", flag: "/flags/brasil.svg", country: "Brasil" },
+  { name: "Lic. Marjori Da Silva", role: "Instituto da Criança com Diabetes", avatar: "/avatars/silva.jpg", flag: "/flags/brasil.svg", country: "Brasil" },
+  { name: "Angela Gutiérrez", role: "Asociación Colombiana de Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/colombia.svg", country: "Colombia" },
+  { name: "Luisa Bohorquez", role: "Federación Diabetológica Colombia", avatar: "/avatars/default.jpg", flag: "/flags/colombia.svg", country: "Colombia" },
+  { name: "Carlos Marquez", role: "Fundación Voces Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/colombia.svg", country: "Colombia" },
+  { name: "Erika Montañez", role: "Fundación Voces Diabetes", avatar: "/avatars/erika.jpg", flag: "/flags/colombia.svg", country: "Colombia" },
+  { name: "Lic. Daniela Rojas", role: "Asociación Dia Vida", avatar: "/avatars/daniela.jpg", flag: "/flags/costarica.svg", country: "Costa Rica" },
+  { name: "Lic. Vielka Bethancourt", role: "Asociación Dia Vida", avatar: "/avatars/vielka.jpg", flag: "/flags/costarica.svg", country: "Costa Rica" },
+  { name: "Dra. Diana Zuñiga", role: "Fundación Aprendiendo a Vivir con Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/ecuador.svg", country: "Ecuador" },
+  { name: "Dra. Doménica Sotomayor", role: "Fundación Aprendiendo a Vivir con Diabetes", avatar: "/avatars/domenica.jpg", flag: "/flags/ecuador.svg", country: "Ecuador" },
+  { name: "Lic. Mayra Monge", role: "Asociación Salvadoreña de Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/salvador.svg", country: "El Salvador" },
+  { name: "Lic. Ricardo Dominguez", role: "Asociación Salvadoreña de Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/salvador.svg", country: "El Salvador" },
+  { name: "Dra. Sara Rosales", role: "Federación de Educadores en Diabetes México", avatar: "/avatars/rebeca.jpg", flag: "/flags/mexico.svg", country: "Paraguay" },
+  { name: "Mtra. Mariana Gómez", role: "Federación Mexicana de Diabetes", avatar: "/avatars/mariana.jpg", flag: "/flags/mexico.svg", country: "México" },
+  { name: "Mtra. Verónica Rubio", role: "Consejo Nacional de Educadores en Diabetes", avatar: "/avatars/vero.jpg", flag: "/flags/mexico.svg", country: "México" },
+  { name: "Dra. Verónica Espinosa", role: "Federación Mexicana de Diabetes", avatar: "/avatars/espinosa.jpg", flag: "/flags/mexico.svg", country: "México" },
+  { name: "Dr. Irving Berrios", role: "Asociación de Padres, niños y jóvenes con Diabetes de Nicaragua", avatar: "/avatars/irving.jpg", flag: "/flags/nicaragua.svg", country: "Nicaragua" },
+  { name: "Lic. Carolina Mejía", role: "Asociación de Padres, niños y jóvenes con Diabetes de Nicaragua", avatar: "/avatars/carolinam.jpg", flag: "/flags/nicaragua.svg", country: "Nicaragua" },
+  { name: "Dr. Enrique Medina", role: "Fundación Nicaragüense para la Diabetes", avatar: "/avatars/enrique.jpg", flag: "/flags/nicaragua.svg", country: "Nicaragua" },
+  { name: "Lic. Gabriela Cano", role: "Sociedad Paraguaya de Diabetes", avatar: "/avatars/gabriela.jpg", flag: "/flags/paraguay.svg", country: "Paraguay" },
+  { name: "Lic. Mariela Sosa", role: "Sociedad Paraguaya de Diabetes", avatar: "/avatars/mariela.jpg", flag: "/flags/paraguay.svg", country: "Paraguay" },
+  { name: "Lic. Ruth Ayala", role: "Soiedad Paraguaya de Diabetes", avatar: "/avatars/ruth.jpg", flag: "/flags/paraguay.svg", country: "Paraguay" },
+  { name: "Lic. Rocío Barrios", role: "Asociación de Diabetes del Perú", avatar: "/avatars/rocio.jpg", flag: "/flags/peru.svg", country: "Perú" },
+  { name: "Dra. Vicky Motta", role: "Asociación de Diabetes Juvenil", avatar: "/avatars/motta.jpg", flag: "/flags/peru.svg", country: "Perú" },
+  { name: "Lic. Luis Ortiz", role: "Asociación Puertorriqueña de Educadores en Diabetes", avatar: "/avatars/default.jpg", flag: "/flags/puertorico.svg", country: "Puerto Rico" },
+  { name: "Dra. Elizabeth Cuevas", role: "Instituto de Diabetes, Endocrinología y Nutrición", avatar: "/avatars/elizabeth.jpg", flag: "/flags/republicadominicana.svg", country: "Puerto Rico" },
+  { name: "Dra. Marnie de León", role: "Instituto de Diabetes, Endocrinología y Nutrición", avatar: "/avatars/marnie.jpg", flag: "/flags/republicadominicana.svg", country: "Puerto Rico" },
+  { name: "Lic. Tatiana Castrillo", role: "Asociaión de Diabetes de Uruguay", avatar: "/avatars/tatiana.jpg", flag: "/flags/uruguay.svg", country: "Uruguay" },
+  { name: "Clarissa Solari", role: "Asociación de Diabetes de Uruguay", avatar: "/avatars/clarissa.jpg", flag: "/flags/uruguay.svg", country: "Uruguay" },
+  { name: "Mag. Josefina Verde", role: "Sociedad de Diabetología y Nutrición de Uruguay", avatar: "/avatars/josefina.jpg", flag: "/flags/uruguay.svg", country: "Uruguay" },
+  { name: "Mgs. Bruno Carranti", role: "Asociación de Diabéticos de Uruguay", avatar: "/avatars/default.jpg", flag: "/flags/uruguay.svg", country: "Uruguay" },
+  { name: "Lic. Mileibys Natera", role: "Federación Nacional de Asociaciones y Unidades de Diabetes", avatar: "/avatars/mileybis.jpg", flag: "/flags/venezuela.svg", country: "Venezuela" },
+  { name: "Lic. Tania Boom", role: "Federación Nacional de Asociaciones y Unidades de Diabetes", avatar: "/avatars/tania.jpg", flag: "/flags/venezuela.svg", country: "Venezuela" },
+  { name: "Lic. Bernard Villegas", role: "Sociedad Venezolana de Endocrinología y Metabolismo", avatar: "/avatars/bernard.jpg", flag: "/flags/venezuela.svg", country: "Venezuela" },
+  { name: "Lic. Sara Esaa", role: "Sociedad Venezolana de Endocrinología y Metabolismo", avatar: "/avatars/sara.jpg", flag: "/flags/venezuela.svg", country: "Venezuela" },
+  { name: "Lic. Karla Mendoza", role: "Fundación Creciendo con Diabetes en Honduras", avatar: "/avatars/karla.jpg", flag: "/flags/honduras.svg", country: "Honduras" },
+];
+
+
+---
+
+<section id="autores" class="relative bg-white py-20 sm:py-24 lg:py-28 overflow-x-hidden" aria-label="Autores y colaboradores">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <!-- Título -->
+    <div class="mb-10 sm:mb-12">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900">
+        {title}
+      </h2>
+      <p class="mt-3 max-w-3xl text-slate-600 sm:text-lg">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Grid de autores -->
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 lg:gap-8">
+      {authors.map((a) => (
+        <article class="group text-center fade">
+          <!-- Avatar circular con banderita -->
+          <div class="relative mx-auto size-24 sm:size-20 md:size-24 lg:size-28">
+            <img
+              src={a.avatar}
+              alt={`Foto de ${a.name} (${a.country})`}
+              class="size-full rounded-full object-cover ring-1 ring-slate-200/70 transition-transform duration-300 group-hover:scale-[1.025]"
+              loading="lazy"
+              decoding="async"
+            />
+            <!-- Banderita -->
+            <span class="absolute bottom-1.5 right-1.5 inline-flex items-center justify-center rounded-full ring-2 ring-white shadow-sm bg-white">
+              <img
+                src={a.flag}
+                alt={`Bandera de ${a.country}`}
+                class="size-6 rounded-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          </div>
+
+          <!-- Nombre + cargo -->
+          <h3
+            class="mt-3 relative text-sm sm:text-base font-semibold text-slate-900 transition-colors duration-300 hover:text-slate-950
+                   after:content-[''] after:absolute after:left-1/2 after:-bottom-1 after:h-0.5 after:w-0 after:-translate-x-1/2
+                   after:bg-primary after:transition-[width] after:duration-300 group-hover:after:w-2/3"
+          >
+            {a.name}
+          </h3>
+          <p class="mt-1 text-xs text-slate-600">{a.role}</p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- Degradado inferior suave para transición -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-50 to-transparent"></div>
+
+
+
+  <script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("animate");
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  document.querySelectorAll("#autores .fade").forEach((el, i) => {
+    (el as HTMLElement).style.transitionDelay = `${i * 0.02}s`; // aparición en cascada leve
+    observer.observe(el);
+  });
+</script>
+
+<style is:global>
+  #autores {
+    overflow-x: hidden;
+  }
+
+  /* Estado inicial */
+  .fade {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  /* Cuando entra en vista */
+  .fade.animate {
+    opacity: 1;
+  }
+</style>
+
+
+
+
+</section>

@@ -1,0 +1,93 @@
+---
+const {
+  title = "Perfil Regional del Educador en Diabetes IDF SACA 2025",
+  subtitle = "Un consenso regional que define las competencias, roles y estándares del educador en diabetes en América Latina y el Caribe Hispano.",
+  ctaText = "Descargar el documento",
+  ctaHref = "#recursos",
+  bg = "/fondoperfil.jpg",
+  //bg = "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1600&auto=format&fit=crop",,
+  parallax = 0.8,
+} = Astro.props;
+---
+
+<section
+  id="inicio"
+  class="relative isolate overflow-x-hidden" 
+  aria-label="Sección principal"
+  data-parallax-hero
+>
+  <!-- Fondo full-bleed con parallax -->
+  <div class="absolute inset-0 -z-10 overflow-hidden will-change-transform" data-parallax-bg>
+    <img
+      src={bg}
+      alt=""
+      class="absolute inset-0 h-full w-full max-w-none object-cover object-center"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      data-parallax-img
+      data-factor={parallax}
+      style="transform: translate3d(0,0,0) scale(1.1);"
+    />
+    <!-- overlays -->
+    <div class="absolute inset-0 bg-linear-to-tr from-black/55 via-black/35 to-black/25"></div>
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_10%_10%,rgba(255,255,255,0.10)_0%,transparent_50%)]"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="relative z-10 flex min-h-[calc(100svh-4rem)] items-end md:min-h-[calc(100svh-5rem)]">
+    <div class="w-full">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="max-w-3xl pb-[14vh] sm:pb-[16vh] md:pb-[18vh] fade-left">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white drop-shadow-sm">
+            {title}
+          </h1>
+          <p class="mt-4 max-w-2xl text-base sm:text-lg md:text-xl text-white/90">
+            {subtitle}
+          </p>
+
+          {ctaText && (
+            <a href={ctaHref} class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#2e4c87] px-5 py-3 text-white font-semibold shadow-lg shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+              {ctaText}
+              <svg class="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 17l5-5-5-5v10z" /></svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style is:global>
+
+    /* Evita que el movimiento cause scroll */
+  #inicio {
+    overflow-x: hidden;
+  }
+
+  /* Animación: de izquierda a derecha */
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Aplicamos a los elementos */
+  .fade-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    animation: fadeInLeft 1.2s ease-out forwards;
+    animation-delay: 0.3s;
+  }
+
+    @media (min-width: 768px) {
+      #inicio [data-parallax-bg] { min-height: calc(100svh - 5rem) !important; }
+    }
+  </style>
+
+  <script src="/parallax-hero.js" defer></script>
+</section>

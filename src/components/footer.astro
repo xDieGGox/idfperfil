@@ -1,0 +1,102 @@
+---
+const sections = [
+  { name: "Inicio", href: "#inicio" },
+  { name: "Contexto", href: "#contexto" },
+  { name: "Desarrollo", href: "#desarrollo" },
+  { name: "Recursos", href: "#recursos" },
+  { name: "Autores", href: "#autores" },
+];
+---
+
+<footer id="footer" class="relative bg-slate-900 text-slate-200 pt-16 pb-10 overflow-hidden">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+
+      <!-- Columna 1: Logo o descripción -->
+      <div>
+        <h3 class="text-2xl font-bold text-white">IDF SACA</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          “Formar, reconocer y empoderar a quienes educan para transformar la vida de las personas con diabetes.”
+        </p>
+      </div>
+
+      <!-- Columna 2: Navegación -->
+      <nav>
+        <h4 class="text-sm font-semibold uppercase tracking-wide text-slate-400 mb-4">Páginas</h4>
+        <ul class="space-y-2">
+          {sections.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                class="relative text-slate-300 hover:text-white text-sm font-medium transition-colors duration-300
+                       after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-[width] after:duration-300 hover:after:w-full"
+              >
+                {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Columna 3: Redes sociales -->
+      <div>
+        <h4 class="text-sm font-semibold uppercase tracking-wide text-slate-400 mb-4">Síguenos</h4>
+        <div class="flex gap-4">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/idfsaca" target="_blank" aria-label="Facebook"
+            class="group size-10 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-primary hover:text-white transition-all duration-300">
+            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 10h2.5l.5-3H13V5.5C13 5 13.5 4 15 4h1V1s-1.5 0-3 0c-2.5 0-4 1.5-4 4V7H7v3h2v10h4V10Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/idfsaca/" target="_blank" aria-label="Instagram"
+            class="group size-10 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-primary hover:text-white transition-all duration-300">
+            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7Zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10Zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.505 4.505 0 0 0 12 7.5Zm0 7A2.5 2.5 0 1 1 14.5 12 2.503 2.503 0 0 1 12 14.5Zm5.75-8.75a.75.75 0 1 0 .75.75.751.751 0 0 0-.75-.75Z"/>
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/company/idfsaca/" target="_blank" aria-label="LinkedIn"
+            class="group size-10 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-primary hover:text-white transition-all duration-300">
+            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14C2.243 0 0 2.243 0 5v14c0 2.757 2.243 5 5 5h14c2.757 0 5-2.243 5-5V5c0-2.757-2.243-5-5-5ZM7 20H4V9h3v11ZM5.5 7.5A1.75 1.75 0 1 1 7.25 5.75 1.751 1.751 0 0 1 5.5 7.5ZM20 20h-3v-5.5c0-1.378-.622-2.5-2-2.5s-2 .979-2 2.357V20h-3V9h3v1.228C13.333 9.463 14.2 9 15.5 9c2.481 0 4.5 1.978 4.5 5.5V20Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Línea divisoria -->
+    <div class="mt-10 border-t border-slate-800/80 pt-6 text-center">
+      <p class="text-sm text-slate-500">
+        © 2025 IDF SACA — Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+
+  <!-- Botón flotante "ir arriba" -->
+  <button
+    id="toTopBtn"
+    aria-label="Volver al inicio"
+    class="fixed bottom-6 right-6 z-50 hidden items-center justify-center rounded-full bg-[#2e4c87] p-3 text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+  >
+    <svg class="size-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z"/>
+    </svg>
+  </button>
+
+  <script>
+    // Mostrar/ocultar el botón flotante y hacer scroll suave al inicio
+    const btn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) btn?.classList.remove('hidden');
+      else btn?.classList.add('hidden');
+    });
+    btn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</footer>

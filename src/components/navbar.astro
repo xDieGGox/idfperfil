@@ -1,0 +1,121 @@
+---
+// Navbar.astro
+const links = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#contexto", label: "Contexto" },
+  { href: "#ejes", label: "Ejes principales" },
+  { href: "#desarrollo", label: "Desarrollo" },
+  { href: "#autores", label: "Autores" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-100/60 bg-white/80 backdrop-blur supports-backdrop-filter:bg-white/60">
+  <div class="mx-auto flex h-16 max-w-7xl items-center px-4 md:h-20">
+    <!-- grid: logo | menu | cta -->
+    <div class="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3">
+      <!-- LEFT: Logo -->
+      <a href="#inicio" class="group inline-flex items-center gap-2">
+        <img
+    src="/logoperfil.svg"
+    alt="Logo Perfil del Educador"
+    class="h-20 w-auto transition-transform duration-300 group-hover:scale-105"
+    loading="lazy"
+    decoding="async"
+  />
+        
+      </a>
+
+      <!-- CENTER: Menu (desktop) -->
+      <nav class="hidden justify-center md:flex">
+        <ul class="flex items-center gap-6 lg:gap-8">
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="relative text-sm font-semibold text-slate-800 transition-colors hover:text-slate-950
+                       after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-slate-900
+                       after:transition-[width] after:duration-300 hover:after:w-full"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- RIGHT: CTA + Hamburger -->
+      <div class="flex items-center justify-end gap-2">
+        <a
+          href="#recursos"
+          class="hidden md:inline-flex rounded-lg bg-[#2e4c87] px-4 py-2 text-xs md:text-sm font-bold text-white
+                 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+        >
+          <span class="inline-flex items-center gap-2">
+            Descárgalo
+            <svg class="size-4 transition-transform duration-300 md:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 5l7 7-7 7v-4H4v-6h9V5z"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="nav-toggle"
+          class="inline-flex size-10 items-center justify-center rounded-md ring-1 ring-slate-200 text-slate-700 md:hidden"
+          aria-label="Abrir menú" aria-expanded="false"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="pointer-events-none absolute inset-x-0 top-full z-40 hidden w-full bg-white/95 shadow-sm ring-1 ring-slate-100 backdrop-blur transition">
+    <nav class="mx-auto max-w-7xl px-4 py-4">
+      <ul class="flex flex-col items-center gap-3">
+        {links.map((l) => (
+          <li class="w-full text-center">
+            <a href={l.href} class="block rounded-md px-3 py-2 text-base font-medium text-slate-800 transition-colors hover:bg-slate-50" data-close>
+              {l.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#descargas" class="inline-flex items-center gap-2 rounded-lg bg-[#2e4c87] px-4 py-2 text-sm font-bold text-white shadow-soft">
+            Descárgalo
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const panel = document.getElementById('mobile-menu');
+    const closeLinks = panel?.querySelectorAll('[data-close]');
+
+    const open = () => {
+      panel?.classList.remove('hidden');
+      panel?.classList.remove('pointer-events-none');
+      toggle?.setAttribute('aria-expanded', 'true');
+    };
+    const close = () => {
+      panel?.classList.add('hidden');
+      panel?.classList.add('pointer-events-none');
+      toggle?.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle?.addEventListener('click', () => {
+      if (panel?.classList.contains('hidden')) open(); else close();
+    });
+    closeLinks?.forEach((a) => a.addEventListener('click', close));
+
+    // Cierra al pasar a desktop
+    const mql = window.matchMedia('(min-width: 768px)');
+    mql.addEventListener('change', (e) => { if (e.matches) close(); });
+  </script>
+</header>
